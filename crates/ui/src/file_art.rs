@@ -112,24 +112,26 @@ fn ink(look: &Look) -> String {
 }
 
 /// The tone `name` of a format's color: its hue at the lightness the whole set has for that tone,
-/// grayish where the color is.
+/// grayish where the color is. The set is a watercolor one: hues from the Chinese palette
+/// (shancha red, tenghuang yellow, koushao green, shuiqing teal, yunshan blue), chroma kept
+/// soft and the pale tones lifted toward rice paper, so no type shouts.
 fn tone(color: u32, name: &str) -> String {
     let (_, chroma, hue) = theme::to_oklch(gpui::rgb(color));
     let strength = (chroma / 0.1).min(1.);
     // Yellow is only yellow when light, so its flap stays light and has dark letters.
     let yellow = (70. ..120.).contains(&hue) && strength > 0.6;
     let (lightness, chroma) = match name {
-        "ink" => (0.5, 0.115),
-        "deep" => (0.64, 0.118),
-        "mid" => (0.755, 0.1),
-        "body" => (0.84, 0.072),
-        "lip" => (0.925, 0.036),
-        "pale" => (0.965, 0.014),
-        "band" if yellow => (0.82, 0.135),
-        "edge" if yellow => (0.89, 0.1),
-        "on" if yellow => (0.36, 0.07),
-        "band" => (0.585, 0.128),
-        "edge" => (0.68, 0.115),
+        "ink" => (0.52, 0.1),
+        "deep" => (0.66, 0.105),
+        "mid" => (0.77, 0.09),
+        "body" => (0.855, 0.062),
+        "lip" => (0.935, 0.032),
+        "pale" => (0.97, 0.012),
+        "band" if yellow => (0.82, 0.125),
+        "edge" if yellow => (0.89, 0.095),
+        "on" if yellow => (0.36, 0.065),
+        "band" => (0.6, 0.115),
+        "edge" => (0.7, 0.1),
         // White letters
         _ => (1., 0.),
     };

@@ -2053,10 +2053,11 @@ pub fn elev_thumb() -> Vec<BoxShadow> {
 
 // --- File icons ---
 
-/// Two-tone folder colors (same in both themes).
+/// Two-tone folder colors (same in both themes): a shuiqing teal back panel against a mitao
+/// peach front flap, the watercolor Chinese pairing the file icons use.
 pub fn folder_colors() -> (Rgba, Rgba) {
     static C: OnceLock<(Rgba, Rgba)> = OnceLock::new();
-    *C.get_or_init(|| (oklch(0.74, 0.14, 75.), oklch(0.85, 0.14, 87.)))
+    *C.get_or_init(|| (oklch(0.72, 0.09, 175.), oklch(0.87, 0.055, 18.)))
 }
 
 /// Large folder art (grid, preview), same in both themes: the back panel a little deeper than the
@@ -2066,9 +2067,9 @@ pub fn folder_depth_colors() -> (Rgba, Rgba, Rgba) {
     static C: OnceLock<(Rgba, Rgba, Rgba)> = OnceLock::new();
     *C.get_or_init(|| {
         (
-            oklch(0.72, 0.14, 72.),
+            oklch(0.68, 0.095, 175.),
             page_colors().0,
-            oklch(0.92, 0.09, 92.),
+            oklch(0.94, 0.032, 20.),
         )
     })
 }
@@ -2088,12 +2089,12 @@ fn place_tint_in(icon: Icon, palette: &Palette, dark: bool) -> Option<(Rgba, Rgb
 }
 
 /// Lightness of a known folder's glyph on the folder's front ([`folder_glyph_color`]): darker
-/// than the file types' so it reads as a graphic (3:1) on the light amber.
+/// than the file types' so it reads as a graphic (3:1) on the light peach.
 const FOLDER_GLYPH_L: f32 = 0.5;
 
 /// Color of the glyph a known folder (Desktop, Downloads...) wears on the folder's front in the
 /// file list (#915), by its place icon ([`Icon::KfDesktop`]...): the place's hue from
-/// [`place_tint`], so the list and the sidebar agree. The folder is the same amber in both themes
+/// [`place_tint`], so the list and the sidebar agree. The folder is the same peach in both themes
 /// ([`folder_colors`]), so the glyph is too. `None` for an icon with no glyph.
 pub fn folder_glyph_color(icon: Icon) -> Option<Rgba> {
     icon.folder_glyph()?;
@@ -2118,9 +2119,9 @@ const fn place_hue(icon: Icon) -> Option<(f32, f32)> {
     })
 }
 
-/// Page fill and outline (same in both themes: white paper).
+/// Page fill and outline (same in both themes: warm rice paper).
 pub const fn page_colors() -> (Rgba, Rgba) {
-    (hex(0xfdfdfd), hex(0xa3a8b0))
+    (hex(0xf7f3ea), hex(0xb8ab96))
 }
 
 /// The color of a file kind where it is told by color alone (the space bar in Properties). Evenly
